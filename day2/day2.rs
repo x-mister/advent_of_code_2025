@@ -33,12 +33,21 @@ fn handle_range(range: &str) -> i64 {
 
 fn is_repeated_sequence(s: &str) -> bool {
     let chars: Vec<char> = s.chars().collect();
-    let len = chars.len();
-    if len % 2 != 0 {
-        return false;
+    // let len = chars.len();
+    // if len % 2 != 0 {
+    //     return false;
+    // }
+    // let half = len / 2;
+    // let first_half = &chars[0..half];
+    // let second_half = &chars[half..];
+    // first_half == second_half
+    let n = chars.len();
+    for value in 2..=n {
+        for len in 1..=n {
+            let sequence = &s[0..len];
+            let repeated_sequence = sequence.repeat(value);
+            if repeated_sequence == s.to_string() { return true; }
+        }
     }
-    let half = len / 2;
-    let first_half = &chars[0..half];
-    let second_half = &chars[half..];
-    first_half == second_half
+    false
 }
